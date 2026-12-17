@@ -1,0 +1,14 @@
+# Added by `sandbox.sh up --drive`: the workspace's files folder (config.yaml drive_root, or CC_DRIVE), read-only, at the same path as on
+# the host, because the workspace files name absolute paths under it. sandbox.sh sets CC_DRIVE; nothing here names a folder.
+x-drive: &drive
+  volumes:
+    - type: bind
+      source: ${CC_DRIVE:?run this through sandbox.sh up --drive, which reads drive_root from config.yaml}
+      target: ${CC_DRIVE:?run this through sandbox.sh up --drive, which reads drive_root from config.yaml}
+      read_only: true
+      bind: {create_host_path: false}
+
+services:
+  engine: *drive
+  worker: *drive
+  tick: *drive

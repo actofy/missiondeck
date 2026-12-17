@@ -1,0 +1,33 @@
+# The organic lanes beyond reels (cc/lanes.py). The reels lane keeps its own file, demo.reels.yaml, whose posting slots,
+# claims scanner, allowed domains, banned words and AI line every lane here reuses. A lane that is not listed under `active`
+# cannot be proposed, and a multiply card leaves it out.
+active: [reels, youtube, web]            # pins is off: Pinterest is paused (owner 2026-10-31, core/rules/social-posting.md). Add `pins` when the owner lifts it.
+youtube:                                 # chapter films as normal YouTube videos
+  chapter: 1
+  per_day: 1                             # videos a day; the 3 a day, 3 h apart and same-book limits still apply
+  min_s: 61                              # at least a minute: a Short is 60 s or less
+  max_s: 900
+  tags_max_chars: 500
+  metric: view_fraction                  # average view duration over length; views when the platform gives no duration
+  baseline: 0.3
+  min_views: 100
+pins:                                    # Pinterest pins from a book's Read Visually cards
+  per_day: 2                             # pins a day, each from a different book (the same-book gap would push a second one out by 4 days)
+  channel: {slots: ["09:05", "13:05", "19:05"]}
+  boards: {habits: habits, money: money, stoic: philosophy, mind: psychology, visual: classics}   # book theme -> board key in social-channels.json
+  link: "https://www.example.com/watch/{slug}?ct=social-pinterest-{pin}&utm_source=pinterest&utm_medium=social&utm_campaign=pin&utm_content={pin}"   # ct values must be in the campaign register
+  metric: save_rate                      # (saves + outbound clicks) per view
+  baseline: 0.01
+  min_views: 500
+web:                                     # site pages: a coding session opens the PR (the owner's article flow)
+  clone: mock/drive/store/growth/seo/routine-clone/demo-web   # the only clone articles are written in
+  content_file: src/lib/geo-content.ts
+  sitemap_file: src/app/sitemap.ts
+  metric: organic_clicks                 # from Search Console; not collected here, so a page's result stays inconclusive
+  baseline: 0
+  success_at: 10
+  kill_at: 0
+  min_views: 100
+  decide_after_days: 28
+  data_dir: data/web                     # under this repo: the entry as JSON
+  handoff_dir: data/handoffs             # under this repo: one brief per mission for the Claude session

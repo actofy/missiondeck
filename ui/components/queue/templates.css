@@ -1,0 +1,72 @@
+/* Templates in the Queue: the overview (your templates, your blocks, the built-in flows) and the path back from a template's page.
+   Under .qx, with the Queue's colours (design.css). A template card's lights and a block's edge carry --hue, the colour of a step's group. */
+.qx.tp{display:grid;gap:22px;min-width:0;align-content:start}
+
+/* ---------- the head: what this is, find, and make a new one ---------- */
+.qx .tp-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;padding:18px 20px;border:1px solid var(--card-line);border-radius:16px;
+  background:radial-gradient(900px 240px at 0% -40%,rgba(110,168,255,.16),transparent 60%),radial-gradient(700px 260px at 100% 140%,rgba(184,166,255,.12),transparent 60%),var(--strip);
+  box-shadow:0 40px 100px -70px rgba(110,168,255,.6)}
+.qx .tp-head h2{font:600 22px var(--f-display);letter-spacing:-.01em}
+.qx .tp-head p{margin-top:4px;max-width:62ch}
+.qx .tp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qx .tp-actions input[type=search]{min-height:34px;width:260px;max-width:100%;background:var(--bg)}
+
+/* ---------- a section ---------- */
+.qx .tp-sec{display:grid;gap:10px;min-width:0}
+.qx .tp-sec-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.qx .tp-link{font-size:12.5px;color:var(--link,var(--accent));text-decoration:none}
+.qx .tp-link:hover{text-decoration:underline}
+
+/* ---------- your templates: cards with a row of lights, one per step ---------- */
+.qx .tp-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr))}
+.qx .tp-card{position:relative;display:grid;gap:7px;align-content:start;padding:13px 14px 12px;border-radius:14px;border:1px solid var(--card-line);text-decoration:none;color:inherit;min-width:0;
+  background:linear-gradient(180deg,rgba(20,27,40,.92),rgba(12,17,26,.92));transition:border-color .15s,box-shadow .15s,transform .15s}
+.qx a.tp-card:hover{border-color:var(--accent-line);box-shadow:0 0 0 1px var(--accent-soft),0 18px 40px -26px var(--accent-glow);transform:translateY(-1px)}
+.qx a.tp-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qx .tp-card.draft{border-style:dashed;border-color:var(--accent-line);background:linear-gradient(180deg,rgba(110,168,255,.10),rgba(12,17,26,.92))}
+.qx .tp-card.new{border-style:dashed;background:transparent}
+.qx .tp-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qx .tp-name{font:600 15px var(--f-display);letter-spacing:-.005em;display:flex;gap:6px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.qx .tp-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+.qx .tp-starts{display:flex;flex-wrap:wrap;gap:6px}
+.qx .tp-starts .qbtn{padding:5px 9px;font-size:12.5px}
+.qx .tp-dots{position:relative;display:flex;gap:7px;align-items:center;min-height:12px;padding:2px 0}
+.qx .tp-dots::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:1px;background:linear-gradient(90deg,var(--accent-line),rgba(184,166,255,.4));opacity:.45}
+.qx .tp-dots i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--hue);box-shadow:0 0 8px color-mix(in srgb,var(--hue) 75%,transparent)}
+.qx .tp-dots.empty::before{opacity:.2}
+
+/* ---------- blocks: a step's saved settings, with the colour of its group on the left edge ---------- */
+.qx .tp-blocks{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.qx .tp-block{--hue:var(--accent);display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px 8px 9px;border-radius:11px;
+  border:1px solid var(--card-line);border-left:2px solid var(--hue);background:var(--card);text-decoration:none;color:inherit;min-width:0}
+.qx .tp-block:hover{border-color:color-mix(in srgb,var(--hue) 55%,var(--card-line));border-left-color:var(--hue)}
+.qx .tp-block:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qx .tp-ico{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--hue);background:color-mix(in srgb,var(--hue) 14%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 35%,transparent)}
+.qx .tp-bt{display:grid;gap:1px;min-width:0}
+.qx .tp-bt b{font:600 13.5px var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qx .tp-bt .os{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qx .tp-used{font:500 10.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--hue);white-space:nowrap}
+.qx .tp-used.none{color:var(--faint)}
+
+/* ---------- built in: compact rows by lane ---------- */
+.qx .tp-lanes{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start}
+.qx .tp-lane{display:grid;gap:6px;min-width:0}
+.qx .tp-lane h4{font:600 12.5px var(--f-display);color:var(--muted)}
+.qx .tp-list{display:grid;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+.qx .tp-row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 11px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.qx .tp-row:first-child{border-top:0}
+.qx .tp-row:hover{background:var(--accent-soft)}
+.qx .tp-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.qx .tp-rn{font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.qx .tp-row .os{font-size:12px;white-space:nowrap}
+
+/* ---------- a built-in template's page: the path back, and a picker ---------- */
+.qx .tp-crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.qx .tp-crumbs a{color:var(--muted);text-decoration:none}
+.qx .tp-crumbs a:hover{color:var(--ink)}
+.qx .tp-crumbs>span{color:var(--faint)}
+.qx .tp-crumbs select{min-height:32px;max-width:min(360px,100%);font-weight:600}
+.qx .tp-hint{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+
+@media (prefers-reduced-motion:reduce){.qx .tp-card{transition:none}.qx a.tp-card:hover{transform:none}}

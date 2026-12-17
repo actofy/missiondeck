@@ -1,0 +1,11 @@
+# Laid over config.yaml inside the container sandbox (CC_CONFIG). Everything the sandbox writes lives in its own volume at /data:
+# the database, the job queue (a table in it), the token, tries, logs. The repo's data/ and .env are never mounted.
+db_path: /data/cc.sqlite
+host: 0.0.0.0          # inside the container; compose publishes it on 127.0.0.1 only
+port: 3540             # the same number inside and out, so the media links the UI hands the browser work
+env_file: /data/sandbox.env   # keys for the sandbox only. Absent (the default): no keys, so nothing paid can run; rehearsals and dry runs still do
+extra_env_files: []
+# drive_root stays config.yaml's: with --drive the drive is mounted read-only at that same path, without it the path is simply absent
+examples_dir: /data/examples
+stores:
+  key_dirs: []   # the sandbox has no key files unless one is mounted and listed here

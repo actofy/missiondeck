@@ -1,0 +1,91 @@
+# Defaults for the reels.daily card (cc/reels.py). Posting rules live in core/rules/social-posting.md (Langfuse); numbers below
+# that mirror it are checked again by cc/checks.py against config.yaml limits.
+store_root: mock/drive/store
+stories: mock/drive/store/stories
+week_dir: growth/social/posts                              # <year>/<YYYY-Www>/posts.json
+tools:
+  chapter_reel: mock/drive/store/growth/social/tools/chapter_reel.py
+  promo_cut: mock/drive/store/film-kit/promo_cut.py
+  motion: mock/drive/store/growth/social/tools/motion_short.py
+claims_scan: mock/drive/store/product/releases/1.5.12/implementation/compliance/claims_scan.py
+render_dir: data/reels                                     # under this repo; nothing is rendered on the drive
+timezone: America/New_York                                 # the slate's own clock (offset written into `when`)
+judged_channel: instagram
+judge_on: [tiktok, youtube]  # R86 (owner Decision 15, 12-07): reels are judged on views per post and shares+saves per view where the audience is, not on Instagram's watch ratio. Delete this line to go back.
+channels:                                                  # daily slots, local time. YouTube uploads only before noon PT = 15:00 ET.
+  instagram: {slots: ["09:00", "13:00", "19:00"]}
+  tiktok: {slots: ["09:00", "13:00", "19:00"]}
+  youtube: {slots: ["09:00", "13:00"]}
+  facebook: {slots: ["09:00", "13:00", "19:00"]}
+routes: {instagram: local, tiktok: local, youtube: local, facebook: local}  # posts from this Mac; there is no cloud scheduler
+safe_area: {top: 0.10, bottom: 0.18}                      # shares of the frame height kept clear of text; measured by checks.caption_area, shown, never a gate
+default_channels: [instagram, tiktok, youtube]
+formats:                                                   # length ranges in seconds; motion needs a quoted Cartesia buy
+  clip: {min_s: 20, max_s: 90}
+  promo: {min_s: 15, max_s: 60}
+  text_hook: {min_s: 10, max_s: 45}
+  glimpse: {min_s: 8, max_s: 14}                           # 3 s of fast cuts + one 5-8 s excerpt (9 to 11 s)
+  list: {min_s: 14, max_s: 24}                             # 2.5 s opener + three 4-6 s excerpts (14.5 to 20.5 s)
+  motion: {min_s: 10, max_s: 60, needs_buy: cartesia}
+default_formats: [clip, promo, text_hook, glimpse]
+domains: [example.com, www.example.com]                        # the only hosts a caption may link to
+links:                                                     # the tagged link code adds to a caption, per channel: `book` for a reel from a book ({slug}: its short slug), `app` for a reel with no book. `{code}` is the per-post code (cc/reels.py). The prefix (yt-, fb-) is the channel, so a per-post token still rolls up to its row of the campaign register. utm_campaign stays the channel's value. A channel not listed carries none: Instagram and TikTok captions can't hold a clickable link, so theirs say "link in bio"
+  youtube:
+    book: "https://www.example.com/watch/{slug}?ct=yt-{code}&utm_source=youtube&utm_medium=social&utm_campaign=video"
+    app: "https://www.example.com/?ct=yt-{code}&utm_source=youtube&utm_medium=social&utm_campaign=video"
+  facebook:
+    book: "https://www.example.com/watch/{slug}?ct=fb-{code}&utm_source=facebook&utm_medium=social&utm_campaign=social-facebook-video"
+    app: "https://www.example.com/?ct=fb-{code}&utm_source=facebook&utm_medium=social&utm_campaign=social-facebook-video"
+link_lines: {book: "Watch the full book in the Demo app: ", app: "Try Demo: "}   # the words before the link
+ai_line: "Visuals and narration are AI-generated."
+pictures: {provider: openai, model: gpt-image-2.6-sunburst, quality: medium, candidates: 1}   # who draws a new picture for every scene of an Images + voice reel (cc/recipes.py pictures)
+allowed_claims:                                            # exact phrases a caption, or the closing line drawn on screen, may use that the claims scan would flag; more come from fact rows (subject "claim")
+  - start free with a preview
+  - link in bio
+banned: [free forever, always free, lifetime free, no cost ever, guaranteed]
+music:
+  folder: mock/drive/store/design/library/sounds        # a bed must sit here and be listed as kind=music in ../INDEX.csv
+  index: mock/drive/store/design/library/INDEX.csv
+theme_by_category:                                         # every category in the books' book.json, onto the five themes
+  "Big Ideas & Science": mind
+  "Business & Leadership": money
+  "Classics & Mysteries": visual
+  "Habits & Mindset": habits
+  "Health & Longevity": habits
+  "Mind & Relationships": mind
+  "Money & Investing": money
+  "Myths & Legends": visual
+  "Philosophy & Wisdom": stoic
+  "True Stories": visual
+books:                                                     # finished films with a 3:4 poster; 001-013 wait for theirs (ready: false)
+  - {slug: 014-autobiography-of-benjamin-franklin, music: music-bed-calm-morning__pixabay-125568.mp3}
+  - {slug: 017-thinking-fast-and-slow, music: classic-jazz-club-rain__pixabay-494471.mp3}
+  - {slug: 018-mindset, music: calm-jazz-trio__pixabay-494467.mp3}
+  - {slug: 019-how-to-win-friends-and-influence-people, music: happy-playful-comedy__pixabay-427586.mp3}
+  # ready: false = listed for the pool, no 3:4 poster yet (the owner's Codex job, REVIEW R87); set it true (and add music) when the poster is in posters/3x4/
+  - {slug: 001-atomic-habits, ready: false}
+  - {slug: 002-5-am-club, ready: false}
+  - {slug: 003-rich-dad-poor-dad, ready: false}
+  - {slug: 004-7-habits, ready: false}
+  - {slug: 005-dopamine-nation, ready: false}
+  - {slug: 006-mans-search-for-meaning, ready: false}
+  - {slug: 007-sapiens, ready: false}
+  - {slug: 008-4-hour-workweek, ready: false}
+  - {slug: 009-psychology-of-happiness, ready: false}
+  - {slug: 010-art-of-war, ready: false}
+  - {slug: 011-meditations, ready: false}
+  - {slug: 012-prince, ready: false}
+  - {slug: 013-tao-te-ching, ready: false}
+scoring:
+  min_views: 300            # a mission's result needs this many views on the judged channel, else it is inconclusive
+  tag_min_posts: 5
+  tag_min_views: 500
+  winner_floor: 0.45        # absolute watch ratio a winner must beat (and the account's own 90th percentile)
+  shrink: 3                 # pseudo-posts pulling a tag's mean toward the account mean
+  default_baseline: 0.35    # used only until 8 posts of the account's own have a watch ratio; after that success_at is its top quarter and kill_at its median x kill_x
+  min_posts: 3              # views-judged cards: posts with views needed before a verdict
+  default_views: 150        # views-judged cards with no history: TikTok averages 179 a post (R86)
+  views_success_x: 2.0      # no history: the pass line plans for a 2x effect (R84)
+  success_x: 1.15           # with no history: success_at = baseline x this; kill_at = baseline x kill_x
+  kill_x: 0.7
+  decide_after_days: 8      # after the last day: 24 h, 72 h and 7 d reads, then the verdict

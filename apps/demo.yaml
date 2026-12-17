@@ -1,0 +1,61 @@
+name: Demo
+themes: [habits, money, stoic, mind, visual]
+lanes: []
+# Example lane entry (one per channel; the engine, queue and checks are shared):
+# lanes:
+#   - id: reels
+#     goal_metric: installs
+#     numbers: [posthog.installs, posts.views]
+#     templates: [projects/demo/command-center/reel-batch.md]
+#     executor: workers.reels
+#     gated: true
+#     cadence: daily
+ids: {posthog_project: 100001, app_store_id: "0000000000"}   # demo ids only; replace in config.local / workspace import
+billing:
+  assessment_prompt: projects/demo/command-center/billing-reconcile.md
+  collector_repo: command-center
+  revenuecat_project_name: "Demo App"
+  posthog_internal_cohort: 100001
+  supabase_host: YOUR_PROJECT.supabase.co
+  supabase_env_file: supabase/.env   # relative to the configured app repo; used only for targeted billing reads
+product:
+  repos:
+    app: {label: "Demo App (Flutter)", path: "~/path/to/your-app", test_cmd: "flutter analyze && flutter test", default_branch: "main"}
+    web: {label: "Demo Web (Next.js)", path: "~/path/to/your-web", test_cmd: "npm run lint && npm run build", default_branch: "main"}
+    command-center: {label: "Missiondeck (Python)", path: ".", test_cmd: ".venv/bin/pytest -q", default_branch: "main"}
+  linear:
+    project: "Demo"
+    state: "In Progress"
+# Public App Store ids (iTunes lookup, no key). Example competitors — replace for your niche.
+competitors: ["568839295", "1457185832", "1482780647", "6444046612", "1445023295"]
+# Questions the AI-answer panel asks, one web search each. A card, because search costs money.
+aeo_prompt: projects/demo/command-center/aeo-panel.md
+aeo_questions:
+  - best app for learning books as short films
+  - apps like Blinkist that show ideas as pictures
+seasons:
+  - name: New Year
+    start: "12-15"
+    end: "01-15"
+    note: New Year reading goals. Raise a card at least two weeks before it starts.
+sources:
+  asc_archives:   # archived Apple report files, oldest first (a newer processing date wins)
+    - "mock/drive/store/product/releases/1.5.12/implementation/measurement/analytics"
+    - "mock/drive/store/growth/runs/2026-11-19-ios-downloads-check/analytics"
+  appleads_snapshot: "mock/drive/store/growth/ads/live/appleads-latest.json"
+# The stores page (cc/stores.py, cc/aso_brain.py, cc/aso_lane.py).  The App Store id is `ids.app_store_id` above.
+aso:
+  play_package: com.example.demo       # used when PLAY_PACKAGE_NAME is not saved
+  money_terms:                         # tracked first; replace with your ranked terms
+    book summary: 10
+    visual learning: 20
+  targets:
+    - book summary
+    - book summaries
+    - visual learning
+  app_questions:
+    - What is the best app that turns books into short videos?
+    - Which iPhone app gives visual summaries of non-fiction books?
+  play_keyword_listings:
+    dir: "mock/drive/store/growth/aso/google-play/custom-listings/v01-2026-11-20"
+    live: []

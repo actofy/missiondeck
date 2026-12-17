@@ -1,0 +1,26 @@
+# Rehearsal stack for the new engine. Ports are its own: UI 3650, engine 3640.
+# Postgres and Temporal stay on the compose network. Do not point this at the live app.
+# `ops/container/next.sh` is the entry. It is not started by the live stack.
+name: cc-next
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cc
+      POSTGRES_PASSWORD: cc
+      POSTGRES_DB: cc
+    ports:
+      - "127.0.0.1:3641:5432"
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    depends_on: [postgres]
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: cc
+      POSTGRES_PWD: cc
+      POSTGRES_SEEDS: postgres
+      TEMPORAL_DISABLE_WRITE_ACTIONS: "true"
+    ports:
+      - "127.0.0.1:3642:7233"

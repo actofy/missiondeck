@@ -1,0 +1,41 @@
+# SEO, AEO and GEO (cc/search.py): our pages, the questions we ask AI engines, who they name and cite. Read by search.scfg; not an app file.
+site: https://www.example.com
+sitemap: https://www.example.com/sitemap.xml
+ours: {names: [Demo], domains: [example.com, example.com]}
+max_pages: 200                # pages read from the sitemap, our own site only
+panel: {engines: [claude], repeats: 2, searches: 2, role: parse, max_usd: 1.5}   # a run stops before its model spend would pass max_usd
+engines:                          # Gemini and ChatGPT stay off until the key exists and the owner switches them on in Settings
+  gemini: {monthly_requests: 5000}
+  chatgpt: {max_usd: 4}
+planner: {role: worker, max_cards: 2}
+domain_kinds:                 # a domain not listed is `other`; ours come from ours.domains
+  competitor: [makeheadway.com, blinkist.com, shortform.com, imprintapp.com, getbookvideos.com, bookwatch.com, readingraphics.com, fourminutebooks.com, sloww.co, chapterly.ai, notegpt.io]
+  store: [apps.apple.com, play.google.com]
+  forum: [reddit.com, quora.com]
+  publisher: [medium.com, wikipedia.org, youtube.com, g2.com, producthunt.com, alternativeto.net]
+questions:
+  - {text: "What are the best apps for video book summaries?", query: "video book summaries", group: "book summary apps"}
+  - {text: "What are the best book summary apps?", query: "best book summary apps", group: "book summary apps"}
+  - {text: "Where can I get free book summaries?", query: "free book summaries", group: "book summary apps"}
+  - {text: "Is there an app that turns books into short videos?", query: "book video summary app", group: "book summary apps"}
+  - {text: "What is a good AI book summary app?", query: "ai book summary app", group: "book summary apps"}
+  - {text: "Which apps turn non-fiction books into short films?", query: "apps that turn books into videos", group: "book summary apps"}
+  - {text: "What are the best apps to learn from books without reading them?", query: "learn from books without reading", group: "book summary apps"}
+  - {text: "What are the best Blinkist alternatives?", query: "blinkist alternatives", group: "alternatives"}
+  - {text: "What are good alternatives to the Imprint app?", query: "imprint alternative", group: "alternatives"}
+  - {text: "What are good alternatives to Headway?", query: "headway app alternatives", group: "alternatives"}
+  - {text: "What is a good visual learning app for adults?", query: "visual learning app", group: "visual learning"}
+  - {text: "Where can I find visual book summaries?", query: "visual book summary", group: "visual learning"}
+  - {text: "Where can I watch book summary videos?", query: "book summary videos", group: "visual learning"}
+  - {text: "Do visual summaries help you learn?", query: "do visual summaries help you learn", group: "visual learning"}
+  - {text: "Is there a visual summary of Atomic Habits?", query: "atomic habits visual summary", group: "single books"}
+  - {text: "What is a good summary of Thinking, Fast and Slow?", query: "thinking fast and slow summary", group: "single books"}
+  - {text: "What is a good summary of Mindset by Carol Dweck?", query: "mindset carol dweck summary", group: "single books"}
+  - {text: "What is a good summary of How to Win Friends and Influence People?", query: "how to win friends and influence people summary", group: "single books"}
+  - {text: "What is a good summary of The Autobiography of Benjamin Franklin?", query: "autobiography of benjamin franklin summary", group: "single books"}
+  - {text: "What is a good summary of Dopamine Nation?", query: "dopamine nation summary", group: "single books"}
+  - {text: "How can I remember what I read?", query: "how to remember what you read", group: "learning questions"}
+  - {text: "What is the best way to learn from non-fiction books?", query: "best way to learn from non-fiction books", group: "learning questions"}
+  - {text: "How can I learn from books if I have no time to read?", query: "learn from books no time to read", group: "learning questions"}
+  - {text: "What is Demo?", query: "demo app", group: "brand"}
+  - {text: "Is the Demo app worth it?", query: "demo app review", group: "brand"}

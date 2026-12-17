@@ -1,0 +1,3 @@
+{"posts": [{"id": "s1118-001-trailer", "when": "2026-11-18T09:00:00-05:00", "media": ["a/b.mp4"], "cover": "c.jpg",
+ "labels": {"format": "video", "book": "020-ikigai", "approval": "owner"},
+ "channels": {"tiktok": {"title": "Ten days | Ikigai", "caption": "Ten days to get out of bed. Then more text."}, "youtube": {"title": "Ten days"}, "instagram": {"route": "meta"}}}]}

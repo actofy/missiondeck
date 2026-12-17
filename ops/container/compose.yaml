@@ -1,0 +1,77 @@
+# The Command Center as a sandbox: engine, worker and UI in containers, the code read-only from this repo, the database and queue in the
+# container's own volume. Nothing here mounts the repo's data/ or .env. Use ops/container/sandbox.sh (podman, or docker when podman is absent).
+#   engine  http://127.0.0.1:3540     UI  http://127.0.0.1:3550/queue
+name: cc-sandbox
+
+x-code: &code
+  image: localhost/cc-sandbox:latest
+  init: false            # tini is the image's entrypoint
+  read_only: true        # the root filesystem too: writes go to /data, /tmp and the UI's build folder only
+  tmpfs: [/tmp]
+  environment:
+    CC_CONFIG: /app/ops/container/sandbox.yaml
+    ENGINE_TOKEN_FILE: /data/web.token
+    HOME: /tmp
+  volumes:
+    - ../../cc:/app/cc:ro
+    - ../../apps:/app/apps:ro
+    - ../../prompts-draft:/app/prompts-draft:ro
+    - ../../tests:/app/tests:ro
+    - ../../config.yaml:/app/config.yaml:ro
+    - ../../sources.yaml:/app/sources.yaml:ro
+    - ../../pyproject.toml:/app/pyproject.toml:ro
+    - ./sandbox.yaml:/app/ops/container/sandbox.yaml:ro
+    - data:/data
+    - data:/app/data   # the repo's data/ is the volume too (renders under render_dir data/reels, media links), as a release's data/ link was
+  security_opt: [no-new-privileges]
+  cap_drop: [ALL]
+
+services:
+  engine:
+    <<: *code
+    command: ["sh", "-c", "cc init-db && exec cc serve"]
+    ports:
+      - "127.0.0.1:3540:3540"   # engine (the UI and the browser's media links)
+      - "127.0.0.1:3550:3550"   # UI: it shares this container's network, so its port is published here
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3540/api/v1/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    <<: *code
+    command: ["cc", "worker"]
+    network_mode: service:engine
+    depends_on: {engine: {condition: service_healthy}}
+
+  ui:
+    <<: *code
+    command: ["node", "node_modules/next/dist/bin/next", "dev", "-H", "0.0.0.0", "-p", "3550"]
+    working_dir: /app/ui
+    network_mode: service:engine
+    depends_on: {engine: {condition: service_healthy}}
+    environment:
+      ENGINE_URL: http://127.0.0.1:3540
+      ENGINE_TOKEN_FILE: /data/web.token
+      CC_UI_PORT: "3550"
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOME: /tmp
+    volumes:
+      - ../../ui:/app/ui:ro
+      - ui_modules:/app/ui/node_modules   # Linux packages from the image (the Mac's node_modules would not run here)
+      - ui_next:/app/ui/.next
+      - data:/data:ro
+
+  # The 15-minute tick (morning round, collectors, weekly work). Off unless asked for: without keys it has little it can do.
+  tick:
+    <<: *code
+    profiles: [tick]
+    command: ["sh", "-c", "while :; do cc tick; sleep 900; done"]
+    network_mode: service:engine
+    depends_on: {engine: {condition: service_healthy}}
+
+volumes:
+  data:
+  ui_modules:
+  ui_next:

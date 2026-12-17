@@ -1,0 +1,72 @@
+# One written definition per number. Mobile events count people in the real-user filter:
+#   properties.release_channel = 'production' AND person_id NOT IN COHORT <internal>   (PostHog project from apps/<app>.yaml)
+# Site numbers count people with only the cohort exclusion (web events carry no release channel).
+# Billing events delivered by RevenueCat do not carry the mobile release channel. Exclude internal and known test
+# traffic. first_purchases includes positive initial purchases and trial conversions, counting distinct people each UTC
+# day. first_purchases_confirmed_production and first_purchases_unverified_environment record receipt coverage.
+metrics:
+  mrr:
+    label: Monthly recurring revenue
+    unit: usd
+    source: revenuecat
+    how: RevenueCat overview metric MRR, today's snapshot
+  payers:
+    label: Active paid subscriptions
+    unit: count
+    source: revenuecat
+    how: RevenueCat overview Active Subscriptions, today's snapshot
+    target: 42
+  trials:
+    label: Active trials
+    unit: count
+    source: revenuecat
+    how: RevenueCat overview Active Trials, today's snapshot
+  installs_per_day:
+    label: Installs per day
+    unit: count
+    source: posthog
+    how: People with an Application Installed event that day
+  store_impressions:
+    label: Store impressions
+    unit: count
+    source: asc
+    how: App Store Connect discovery report, event Impression, Counts summed per day (Apple omits rows under its privacy threshold)
+  page_views:
+    label: Product page views
+    unit: count
+    source: asc
+    how: App Store Connect discovery report, event Page view, Counts summed per day
+  downloads:
+    label: First-time downloads
+    unit: count
+    source: asc
+    how: App Store Connect downloads report, Download Type First-time download, Counts summed per day
+  tap_rate:
+    label: Store tap rate
+    unit: pct
+    source: asc
+    how: Product page views divided by impressions, trailing 28 days
+    target: 5   # starting line (R77): a search listing that gets tapped about 1 time in 20; edit when our own history says otherwise
+  install_to_trial:
+    label: Install to trial
+    unit: pct
+    source: posthog
+    how: People who started a trial divided by people who installed, trailing 28 days
+    target: 3
+  trial_to_paid:
+    label: Observed trial conversions / starts
+    unit: pct
+    source: posthog
+    target: 30   # starting line (R77), near the 35% planning assumption in cc/scale.py
+    how: Daily distinct people with a positive RevenueCat trial conversion divided by daily distinct people with a RevenueCat trial start over 28 days. Excludes known test events and the internal cohort. Unmarked receipt environments are included. This period ratio does not follow a single trial cohort.
+  day2_return:
+    label: Day-2 return
+    unit: pct
+    source: posthog
+    how: Of people who installed on day D, the share with any event on D+1 or D+2 (day2_returned over day2_cohort), trailing 28 days
+    target: 25   # starting line (R77): a quarter of installers come back within 2 days
+gates:
+  paid_ads:
+    label: Paid ads unlock
+    metric: trials_measured
+    need: 50

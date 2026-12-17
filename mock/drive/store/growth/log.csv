@@ -1,0 +1,4 @@
+date,id,channel,type,book,url,spend_usd,views,clicks,installs,notes
+2026-11-18,s1118-001-trailer,youtube,post,020,https://youtu.be/abc,,120,,3,watch
+2026-11-18,s1118-001-trailer,tiktok,archive-move,020,,,,,,moved
+2026-11-19,not-a-post,finance,forecast,,,0,,,69,ignore

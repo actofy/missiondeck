@@ -1,0 +1,6 @@
+# The sandbox image (ops/container/Containerfile) is built from the repo root. Only these files go in; the code is mounted at run time,
+# and data/, .env and every token stay out of the build. Podman and Docker both read this file.
+*
+!pyproject.toml
+!ui/package.json
+!ui/package-lock.json

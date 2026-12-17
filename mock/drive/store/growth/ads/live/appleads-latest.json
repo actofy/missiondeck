@@ -1,0 +1,6 @@
+{"windows": {"yesterday": {"start": "2026-11-16", "end": "2026-11-16"}},
+ "campaigns": [
+  {"id": "1", "name": "A", "ad_groups": [
+    {"id": "11", "name": "g1", "metrics": {"yesterday": {"impressions": 100, "taps": 5, "totalInstalls": 2, "localSpend": {"amount": "3.50", "currency": "CAD"}}}},
+    {"id": "12", "name": "g2", "metrics": {"yesterday": {"impressions": 40, "taps": 1, "totalInstalls": 0, "localSpend": {"amount": "1.25", "currency": "CAD"}}}}]},
+  {"id": "2", "name": "B", "ad_groups": [{"id": "21", "name": "g3", "metrics": {"yesterday": null}}]}]}

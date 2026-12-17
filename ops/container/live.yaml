@@ -1,0 +1,12 @@
+# Laid over config.yaml when the app runs in its container (ops/container/live.sh sets CC_CONFIG to this file). The app's own files (database, job
+# queue, reels, examples, handoffs, today.md, the engine token) live in the container's volume at /data. Everything else keeps config.yaml's value:
+# the env file is the repo's .env (mounted read-only at /app/.env), and the folders config.yaml and the workspaces name are mounted from this
+# computer at the same paths (`cc container mounts`, cc/container.py).
+db_path: /data/cc.sqlite
+host: 0.0.0.0          # inside the container; compose publishes it on 127.0.0.1 only
+port: 3540             # the same number inside and out, so the media links the UI hands the browser work
+examples_dir: /data/examples
+cpp:
+  data_dir: /data/cpp   # the studio database, inside this stack's volume; design sources stay read-only host mounts
+local:                 # Ollama runs on this computer, not in the container (Docker on a Mac has no GPU): 127.0.0.1 in here is the container itself
+  url: "http://host.docker.internal:11434/v1"

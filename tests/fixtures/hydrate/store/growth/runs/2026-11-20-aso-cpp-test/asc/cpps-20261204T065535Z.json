@@ -1,0 +1,74 @@
+[
+ {
+  "id": "1",
+  "name": "Habits and Focus",
+  "visible": true,
+  "url": "https://apps.apple.com/x?ppid=1",
+  "versions": [
+   {
+    "id": "v4",
+    "state": "REPLACED_WITH_NEW_VERSION",
+    "version": "4",
+    "locs": [
+     {
+      "locale": "en-US",
+      "promo": "old"
+     }
+    ]
+   },
+   {
+    "id": "v5",
+    "state": "APPROVED",
+    "version": "5",
+    "locs": [
+     {
+      "locale": "en-GB",
+      "promo": "gb"
+     },
+     {
+      "locale": "en-US",
+      "promo": "p"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "name": "CPP-MAIN",
+  "visible": true,
+  "url": "https://apps.apple.com/y?ppid=2",
+  "versions": [
+   {
+    "id": "v3",
+    "state": "APPROVED",
+    "version": "3",
+    "locs": [
+     {
+      "locale": "en-US",
+      "promo": "q"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "9",
+  "name": "V08-MONEY \u00b7 Rich Dad on film",
+  "visible": true,
+  "url": "https://apps.apple.com/v?ppid=9",
+  "versions": [
+   {
+    "id": "v1",
+    "state": "WAITING_FOR_REVIEW",
+    "version": "1",
+    "locs": [
+     {
+      "locale": "en-US",
+      "promo": "rich"
+     }
+    ]
+   }
+  ]
+ }
+]

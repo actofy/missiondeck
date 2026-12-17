@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The interface (Next.js, a production build) on 127.0.0.1:3450. Builders run `next dev` on port 3451 instead (docs/operations.md).
+     Node is named by its full path because launchd does not read the shell's PATH.
+     The release folder is ~/cc-live, a symlink that only ops/deploy.sh moves. Data and secrets are not in it: the release has `data` and `.env` as links to
+     __HOME__/Documents/command-center, so the logs below, the database and the token are the same for every release. See docs/operations.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.missiondeck.ui</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/.nvm/versions/node/v24.16.0/bin/node</string>
+    <string>__HOME__/cc-live/ui/node_modules/next/dist/bin/next</string>
+    <string>start</string>
+    <string>-H</string>
+    <string>127.0.0.1</string>
+    <string>-p</string>
+    <string>3450</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/cc-live/ui</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>__HOME__/.nvm/versions/node/v24.16.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+    <key>NEXT_TELEMETRY_DISABLED</key><string>1</string>
+    <key>ENGINE_TOKEN_FILE</key><string>__HOME__/Documents/command-center/data/web.token</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/Documents/command-center/data/logs/ui.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Documents/command-center/data/logs/ui.log</string>
+</dict>
+</plist>

@@ -1,0 +1,51 @@
+# Apple Ads: which custom product page each ad group shows (read by cc.hydrate, part "pages").
+# Source: store/growth/runs/2026-11-21-apple-ads-cpp/plan.md ("Status" and "2026-11-22" sections).
+# Campaign ids exist only for INTL in that file; null means the file names the campaign but gives no id.
+as_of: "2026-11-21"
+ad_groups:
+  - {page: CPP-HABITS, campaign: "INTL - UK IN CA AU - Exact", campaign_id: 2145169059, ad_group_id: 2153057640, ad_group: "INTL Habits - Exact", ad: "INTL Habits - CPP Habits and Focus"}
+  - {page: CPP-MONEY, campaign: "INTL - UK IN CA AU - Exact", campaign_id: 2145169059, ad_group_id: 2153055612, ad_group: "INTL Money - Exact", ad: "INTL Money - CPP Money"}
+  - {page: CPP-STOIC, campaign: "INTL - UK IN CA AU - Exact", campaign_id: 2145169059, ad_group_id: 2153057876, ad_group: "INTL Stoic - Exact", ad: "INTL Stoic - CPP Stoic"}
+  - {page: CPP-MIND, campaign: "INTL - UK IN CA AU - Exact", campaign_id: 2145169059, ad_group_id: 2153056108, ad_group: "INTL Mind - Exact", ad: "INTL Mind - CPP Mind"}
+  - {page: default, campaign: "INTL - UK IN CA AU - Exact", campaign_id: 2145169059, ad_group_id: 2153012519, ad_group: "INTL Core - Exact", ad: "Default Ad"}
+  - {page: CPP-VISUAL, campaign: "Competitor Conquesting", campaign_id: null, ad_group_id: 2152737138, ad_group: "Competitors - Exact", ad: "US Competitors - CPP Visual Learning"}
+  - {page: CPP-VISUAL, campaign: "US Category", campaign_id: null, ad_group_id: 2152736742, ad_group: "Category & Habit - Exact", ad: "US Category - CPP Visual Learning"}
+  - {page: CPP-SHELF, campaign: "Bestselling Book Titles", campaign_id: null, ad_group_id: 2152737536, ad_group: "US - Book Titles - CPP Shelf", ad: null}
+
+# ---- store-page lane (cc/pages.py) ----------------------------------------------------------------------------------
+floors: {page_views: 100, taps: 100}     # below both, a page's conversion is not judged ("enough" is false)
+scoring: {success_x: 1.2, kill_x: 0.8}   # success and kill lines as multiples of the page's own baseline conversion
+lock_days: 14                            # the page is locked this long after a mission; also when measure and result run
+review_slots: 2                          # App Store review submissions in flight; counted here as pages in review
+theme:                                   # the app theme each page serves (a page and its siblings in one theme share one audience)
+  MAIN: main
+  WALL: main
+  SHELF: main
+  HABITS: habits
+  BREAKS: habits
+  MONEY: money
+  BUSINESS: money
+  STOIC: stoic
+  MIND: mind
+  VISUAL: visual
+  V08-HABITS: habits
+  V08-MONEY: money
+  V08-STOIC: stoic
+  V08-MIND: mind
+  V08-VISUAL: visual
+# The owner's scripts only read values written inside them (PAGES dicts); this lane never edits them.
+improvable: [MAIN, SHELF, STOIC, MONEY, HABITS, VISUAL, BREAKS, BUSINESS, MIND]   # keys in release_next.py PAGES; WALL left out (stale page id), V08 pages are not in it
+scripts:
+  release: mock/drive/store/growth/runs/2026-11-20-aso-cpp-test/asc/release_next.py
+  manifest: mock/drive/store/growth/runs/2026-11-20-aso-cpp-test/asc/cpp_manifest.py   # GET only; rebuilds manager.json
+  keyword_links: mock/drive/store/growth/runs/2026-11-20-aso-cpp-test/asc/cpp_keyword_links.py
+custom_pages: mock/drive/store/growth/aso/custom-pages
+manager: mock/drive/store/growth/aso/custom-pages/manager.json
+claims_scan: mock/drive/store/product/releases/1.5.12/implementation/compliance/claims_scan.py
+data_dir: data                           # data/pages/<mission>/ (the plan) and data/handoffs/<mission>.md
+# Store media: core/rules/store-media-no-price.md (free, price, trial, discount) plus release_next.py BANNED and store/brain/facts.md "Never".
+banned_words: [free, price, trial, discount, "% off", "$", "€", "£", "₹", best, "#1", audio, listen, offline, unlimited, "1M+", "better than"]
+promo_max: 170                           # release_next.py asserts this
+iphone_sizes: [1320x2868, 1290x2796]     # APP_IPHONE_67 takes 6.9" and 6.7"
+order_len: 5                             # release_next.py replaces the whole iPhone set with exactly five files
+keyword_field_chars: 100                 # Apple's limit for a comma-joined keyword field

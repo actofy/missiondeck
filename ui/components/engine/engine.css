@@ -1,0 +1,2 @@
+/* The one filled button (the main action on a card). Used with .btn. */
+.btn-primary{border-color:var(--color-accent);background:var(--color-accent);color:var(--color-bg)!important;font-weight:600}

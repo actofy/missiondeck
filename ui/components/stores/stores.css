@@ -1,0 +1,37 @@
+/* The Stores page. Everything sits under .qx (see components/queue/design.css) and uses its colours. */
+.qx .sx{display:grid;gap:18px;min-width:0}
+.qx .sx h2{font-size:17px}
+.qx .sx-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.qx .sx-card{border:1px solid var(--card-line);border-radius:14px;background:var(--panel);padding:14px;display:grid;gap:12px;min-width:0}
+.qx .sx-strip{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.qx .sx-stats{display:flex;flex-wrap:wrap;gap:6px 18px}
+.qx .sx-stat{display:grid;gap:2px;min-width:0}
+.qx .sx-stat b{font:600 20px var(--f-display);font-variant-numeric:tabular-nums}
+.qx .sx-stat .lab{font-size:10px}
+.qx .sx-sug{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr))}
+.qx .sx-sug>li{border:1px solid var(--card-line);border-radius:12px;background:var(--card);padding:12px;display:grid;gap:8px;align-content:start}
+.qx .sx-ev{display:grid;gap:4px;font-size:12.5px}
+.qx .sx-ev li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.qx .sx-cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1800px){.qx .sx-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qx .sx-sec{display:grid;gap:8px;min-width:0}
+.qx .sx table{width:100%;border-collapse:collapse;font-size:12.5px}
+.qx .sx th{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:left;padding:4px 8px 4px 0;white-space:nowrap}
+.qx .sx td{padding:5px 8px 5px 0;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.qx .sx-scroll{overflow-x:auto;max-width:100%}
+.qx .sx-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--nav)}
+.qx .sx mark{background:var(--amber-soft);color:var(--amber);text-decoration:underline wavy;text-underline-offset:3px;border-radius:3px}
+.qx .sx details>summary{cursor:pointer;color:var(--muted);font-size:13px}
+.qx .sx-lang{border-top:1px solid var(--line);padding-top:8px}
+.qx .sx-note{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:13px;display:grid;gap:8px}
+.qx .sx-quote{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:13px;display:grid;gap:8px}
+.qx .sx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.qx .sx-chip{border:1px solid var(--card-line);border-radius:20px;padding:2px 9px;font-size:12px;color:var(--nav)}
+.qx .sx select.qbtn{max-width:100%;width:100%;text-overflow:ellipsis}
+@media (min-width:700px){.qx .sx select.qbtn{width:auto;max-width:26rem}}
+.qx .sx-vers{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:2600px){.qx .sx-vers{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}}
+.qx .sx-ver{min-width:0;border-top:1px solid var(--line);padding-top:6px}
+.qx .sx-list{display:grid;gap:8px}
+.qx .sx-item{padding:10px}
+.qx .sx-wide{flex-basis:100%}

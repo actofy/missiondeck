@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.missiondeck.tick</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/Documents/command-center/.venv/bin/cc</string>
+    <string>tick</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/Documents/command-center</string>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/Documents/command-center/data/logs/tick.out.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Documents/command-center/data/logs/tick.out.log</string>
+</dict>
+</plist>

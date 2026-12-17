@@ -1,0 +1,28 @@
+# The app itself, laid over compose.yaml by ops/container/live.sh (compose project "command-center", its own volume; the sandbox keeps its own).
+# What changes from the sandbox: the settings overlay is live.yaml (the repo's .env for keys), the timer runs (`cc timer`, every tick_minutes), and
+# every service comes back after a restart of the computer or of the container runtime. The folders and key files it needs from this computer are
+# in compose.mounts.yaml, which live.sh writes from the settings on every start (`cc container mounts`).
+#   engine http://127.0.0.1:3540     UI http://127.0.0.1:3550/queue
+# The settings folder is mounted, not the live.yaml file: a file saved by replacing it would vanish from a running container's
+# file mount (Docker on a Mac), and every new process there (each tick) would fail to read its settings.
+x-live: &live
+  environment:
+    CC_CONFIG: /app/ops/container/live.yaml
+  restart: unless-stopped
+
+services:
+  engine:
+    <<: *live
+    volumes:
+      - ./:/app/ops/container:ro
+  worker:
+    <<: *live
+    volumes:
+      - ./:/app/ops/container:ro
+  tick:
+    <<: *live
+    command: ["cc", "timer"]
+    volumes:
+      - ./:/app/ops/container:ro
+  ui:
+    restart: unless-stopped

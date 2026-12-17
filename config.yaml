@@ -1,0 +1,89 @@
+db_path: data/cc.sqlite
+host: 127.0.0.1
+port: 3440
+env_file: .env
+extra_env_files: []
+drive_root: mock/drive                 # committed stand-in; override in config.local.yaml on a real machine
+langfuse_ui_url: "http://localhost:3300"
+langfuse_project_id: null              # set in config.local.yaml when using a local Langfuse studio
+prompts_tools: mock/drive/prompts/tools
+models: {ceo: claude-opus-5-5, critic: claude-opus-5-5, worker: claude-sonnet-5-5, parse: claude-haiku-5-5}
+effort: {ceo: high, critic: high, worker: medium, parse: low}
+caps_monthly_usd: {anthropic: 60, openai: 100, veo: 10, cartesia: 10, elevenlabs: 10, apify: 15, gemini: 5, heygen: 0, arcads: 0, creatify: 0}   # anthropic 60: owner 2026-12-03, confirmed 2026-12-07. openai 100: owner 2026-12-06 (0 would switch OpenAI off; only the owner changes it). A cap is raised here, by the owner, never from the app. veo..creatify (R52): PROPOSED by the build, the owner confirms or edits; heygen/arcads/creatify 0 = off (no avatar spend); a provider with no figure is closed
+# AI rates for both providers live in cc/provider_rates.yaml. Settings can override the default caps above.
+# Which allowed model to use where, first match wins; else the cheapest allowed and priced one. Nothing here is assumed available.
+openai_prefer:
+  search: [gpt-5.4-mini, gpt-5-mini, gpt-4.1-mini, gpt-4o-mini]
+  image: [gpt-image-2, gpt-image-2.5-flare]
+openai_image: {size: 1024x1024, quality: low}   # the owner's Codex image runs are small and low (core/settings/models.md)
+limits: {cards_per_lane: 2, cards_total: 8, cards_per_round: 4, decisions_waiting: 3, ideas_per_lane: 3, ideas_total: 20, idea_days: 7, running_missions: 3, posts_per_platform_per_day: 3, min_hours_between_posts: 3, same_book_gap_days: 4, job_max_attempts: 3, stale_lock_minutes: 30}
+heartbeat_url: null
+local: {enabled: false, url: "http://127.0.0.1:11434/v1", timeout_s: 120}
+examples_dir: data/examples
+timezone: America/Los_Angeles
+weekly_day: mon                    # the weekly work (tag scoring, ad staging, retro, AI radar) runs once a week, from this day and hour
+weekly_hour: 7
+brain_hour: 6                      # the morning round runs once a day at or after this local hour
+collect_every_hours: {revenuecat: 6, posthog: 3, posthog_web: 6, posthog_errors: 6, reviews: 24, experiments: 12, asc: 12, appleads: 12, meta_ads: 12, posts: 6, competitors: 24}
+# Apple's campaign token allows 30 characters (architecture, section 6). The per-post code is filled in the link templates.
+links: {campaign_token_max: 30}
+# Project gate (architecture, section 12). Today reads these; a missing key falls back to the same starting values in cc/coverage.py.
+gate: {window_days: 28, posts: 10, store_visits: 100, installs: 10}
+# A source is stale after twice its collection interval. Store analytics stay immature for this many days.
+measurement: {stale_after_intervals: 2, store_maturity_lag_days: 3, store_sources: [asc]}
+# New engine starting values (architecture, section 13). A missing key falls back to the same numbers in the loop call.
+engine:
+  loops: {planner: {steps: 6, usd: 0.40}, analyst: {steps: 12, usd: 1.00}, improver: {steps: 8, usd: 0.50}}
+  tool_result: {rows: 10, characters: 2000}
+  improvement_allowance_usd: 0   # a trial asks until the owner sets this; raising it needs a confirmation
+  payback_months: 6
+  heartbeat: {ping_minutes: 5, silence_minutes: 15}   # the check-in service is not chosen; this is the stand-in threshold
+# Demo CPP Studio (cc/cpp_studio.py). Local design concepts only; a current design is not a store publish.
+# data_dir is the studio database. The container overlay points it at the volume. source_root and catalog are read-only mounts.
+cpp:
+  app: demo
+  data_dir: data/cpp
+  # Real design paths go in config.local.yaml. Defaults point at the committed mock tree.
+  source_root: mock/cpp/ios-store-assets
+  catalog: mock/cpp/catalog.json
+  manager_data: mock/cpp/ios-store-assets/cpp-manager/data
+# The stores page (cc/stores.py, cc/fetcher.py). Reads are free and GET only; the agent fetcher is paid and capped.
+stores:
+  key_dirs: []   # set in config.local.yaml: folders where relative ASC_KEY_PATH / PLAY_JSON_KEY_PATH in .env are found
+  lookup_countries: [us, gb, in, ca, au]
+  rank_countries: [us]
+  rank_pause_s: 3.0          # Apple's public search allows about 20 calls a minute
+  rank_max_keywords: 40
+  review_limit: 50
+  play_edit_read: true       # Play shows a listing only inside an edit: it is opened, read and deleted at once (nothing is committed)
+  play_bucket: null          # name of the Play Console stats bucket (Play Console, Download reports); the service account needs read access
+fetcher:                     # the read-only agent (cc/fetcher.py): WebFetch only, only for the domains below, no shell, no file tools
+  max_usd: 0.25              # one fetch, inside the month's Claude cap
+  minutes: 8
+  turns: 14
+  domains: [apps.apple.com, itunes.apple.com, play.google.com]   # the only sites it may open
+
+# Backups of the database (cc/backup.py): `cc backup now`, and the daily schedule entry backup.daily (hour is local). Each folder keeps the newest `keep`.
+backup:
+  dirs: [mock/drive/backup/command-center]   # override in config.local.yaml for real backup folders
+  keep: 14
+  hour: 3
+# Runner limits (cc/jobs.py, cc/worker.py). A step past its ceiling stops beating and the watchdog acts; defaults in code: 20, renders 45, agent.code 90.
+job_ceilings_min: {default: 20, agent.code: 90}   # keys are step types; add e.g. a render type with 45
+worker_grace_s: 20                                 # on a stop, the worker lets the current step finish for this long, then marks it interrupted
+# Sandbox reads (cc/sandbox.py): a sandboxed process cannot read the real home or external drives except its worktree, its throwaway home, its extra folders and these
+# toolchain folders (claude CLI, nvm node, pub cache, package caches, flutter settings). Keep each one narrow: never ~/Documents, ~/Desktop, ~/Library
+# as a whole, ~/.ssh, ~/.config/gh, the command-center data folder or the files drive. `.env`, key and token files stay denied everywhere.
+agent:
+  read_ok:
+    - "~/.local/share/claude"
+    - "~/.local/bin/claude"
+    - "~/.nvm/versions/node"
+    - "~/.pub-cache"
+    - "~/.npm"
+    - "~/.cache"
+    - "~/.gradle"
+    - "~/Library/Caches/pip"
+    - "~/.config/flutter"
+    - "~/.dart"
+    - "~/.dart-tool"

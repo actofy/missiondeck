@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The timer: cc tick every 900 seconds (and once at load).
+     The release folder is ~/cc-live, a symlink that only ops/deploy.sh moves. Data and secrets are not in it: the release has `data` and `.env` as links to
+     __HOME__/Documents/command-center, so the logs below, the database and the token are the same for every release. See docs/operations.md. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.missiondeck.tick</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/cc-live/.venv/bin/cc</string>
+    <string>tick</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/cc-live</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>__HOME__/.nvm/versions/node/v24.16.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+    <key>NEXT_TELEMETRY_DISABLED</key><string>1</string>
+    <key>ENGINE_TOKEN_FILE</key><string>__HOME__/Documents/command-center/data/web.token</string>
+  </dict>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/Documents/command-center/data/logs/tick.out.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Documents/command-center/data/logs/tick.out.log</string>
+</dict>
+</plist>

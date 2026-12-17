@@ -1,0 +1,12 @@
+[
+  {"app": "demo", "day": "2026-12-01", "source": "postiz", "metric": "views", "dim": "", "value": 10000, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "meta", "metric": "views", "dim": "", "value": 999999, "fetched_at": "2026-11-01T00:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "posthog_web", "metric": "pageviews", "dim": "", "value": 8000, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "posthog_web", "metric": "store_click", "dim": "ct:yt-abc123", "value": 400, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "posthog_web", "metric": "store_click", "dim": "", "value": 50, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "asc", "metric": "downloads", "dim": "source_type:search", "value": 8, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "asc", "metric": "downloads", "dim": "suppressed:ios", "value": 0, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-07", "source": "asc", "metric": "downloads", "dim": "source_type:search", "value": 500, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "posthog", "metric": "trial_starts", "dim": "", "value": 100, "fetched_at": "2026-12-08T12:00:00Z"},
+  {"app": "demo", "day": "2026-12-01", "source": "posthog", "metric": "billing_trial_starts", "dim": "", "value": 2, "fetched_at": "2026-12-08T12:00:00Z"}
+]

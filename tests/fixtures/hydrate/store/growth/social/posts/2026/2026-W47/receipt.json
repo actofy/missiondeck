@@ -1,0 +1,3 @@
+{"uploads": {}, "posts": {"s1118-001-trailer": {"when": "2026-11-18T09:00:00-05:00", "channels": ["tiktok", "youtube", "instagram"],
+ "response": [{"postId": "pz-tt", "integration": "int-tt"}, {"postId": "pz-yt", "integration": "int-yt"}, {"postId": "pz-ig", "integration": "int-ig"}]},
+ "gone": {"when": "2026-11-18T09:00:00-05:00", "deleted": true, "response": [{"postId": "pz-x", "integration": "int-tt"}]}}}

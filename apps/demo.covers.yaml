@@ -1,0 +1,110 @@
+# Book covers (cc/covers.py, `cc covers`). Every book has its own cover, and none shows a scene from the book: the picture is one simple
+# symbol for the book (a sunrise, a coin tree, a stone column), drawn text-free by the image model in one of a few looks that rotate along
+# the shelf. Code sets the label, title and author on it, so a title is never misspelt and every cover is set alike.
+# Decided by the owner 2026-12-08: generic, not a story scene; a different picture for every book; one simple symbol; several looks mixed.
+dir: data/covers                         # under this repo (the app's own data folder); nothing is written on the drive
+picture: {size: 1024x1536}               # the model and quality are the reels settings' `pictures`; set them here to differ
+max_usd_per_picture: 0.15                # the most one picture may cost at worst; a dearer one is refused before the call
+
+canvas: {width: 1152, height: 2048}      # the app's cover shape, 9:16
+crop: {height: 1536}                     # the centred 3:4 crop, saved beside each cover; words and subject must sit inside it
+words:
+  side: 120                              # left and right margin of every line
+  top: 306                               # the top of the label: 50 px inside the 3:4 crop
+  end: 880                               # the author line never goes lower; the picture's subject starts under it
+label: {size: 28, opacity: 0.72}         # the book's category, in capitals with open spacing
+title:
+  sizes: [184, 168, 152, 136, 120, 104, 92, 80]   # the largest that fits the width and the height is used
+  max_lines: 4
+  line_height: 1.02                      # of the size
+  gap_above: 0.25                        # of the size, between the label and the first line
+  gap_below: 0.44                        # of the size, between the last line and the author
+author: {size: 50, opacity: 0.86}
+fonts:                                   # the app's own typefaces
+  label: mock/fonts/Label.ttf            # installed by `cc mock seed` from a system sans
+  title: mock/fonts/Title.ttf
+  author: mock/fonts/Author.ttf
+ink: {dark: "1C1B19", light: "F6EFE0"}   # the words take whichever reads better on the picture
+min_contrast: 3.5                        # under this the cover is still written, with a note that the title is hard to read
+quiet: 70                                # the most the picture may vary (0 to 255) across the band the words sit in, edge to edge, before a note says so;
+                                         # for a `plain` look, also across the strip just under the 3:4 crop
+
+# What the image model is asked for: a look's `style`, then `frame`. {subject} is the book's symbol; {palette}, {sky} and {ground} come from one
+# of the category's `palettes`; {above} is the look's own words for the empty space the title is set in.
+# A book takes a look by its number, so neighbours on the shelf differ and a remake matches.
+looks:
+  - name: grain
+    above: "open, quiet {sky}"
+    style: >-
+      Modern editorial illustration that fills the whole picture, in a limited palette of {palette}. Bold simplified shapes, soft grain
+      texture and gentle gradients; calm and uncluttered, like a contemporary book cover. One subject only: {subject}, alone on open,
+      gently rolling ground with nothing else on it.
+  - name: flat
+    plain: true                          # nothing but the background lies under the 3:4 crop; a note says so when something does
+    above: "the same plain, even background colour"
+    style: >-
+      Flat vector graphic that fills the whole picture, in a limited palette of {palette}. One subject only: {subject}, drawn as a few
+      bold, clean geometric shapes with crisp edges: no outlines, no gradients, no texture, no shading. It is small: centred left to right and
+      no more than 45% of the picture's width or a quarter of its height. The background is one plain, perfectly even {ground} from edge to edge, with
+      the subject in the palette's other colours so it stands out clearly: no ground line, no horizon, no scenery, no pattern, no glow.
+  - name: clay
+    plain: true
+    above: "the same plain, smooth backdrop"
+    style: >-
+      Soft 3D render that fills the whole picture, in a limited palette of {palette}. One subject only: {subject}, modelled as a smooth,
+      rounded, matte clay object like a small well-made toy, under gentle studio light with a soft shadow beneath it. It is small: centred left
+      to right and no more than 40% of the picture's width or a quarter of its height. The backdrop is one plain, smooth {ground} from edge to edge, with the subject in
+      the palette's other colours so it stands out clearly: no floor line, no horizon, no scenery, no props.
+frame: >-
+  The subject sits between 45% and 80% of the way down the picture and no part of it goes higher or lower. The upper 45% of the picture
+  is {above} from the left edge to the right edge with nothing at all in it. The whole subject, its base and its shadow included, ends above
+  the bottom fifth of the picture. Nothing comes in from the edges of the picture. No people,
+  no faces, no hands. No text, no letters, no numbers, no signs, no logos, no border, no frame.
+
+# The symbol writer's prompt key (config.prompt_name): one plain object per book, from the title, author and category alone, never from
+# the book's story. The lines are kept in `dir`/symbols.json, where the owner can read and change them before a picture is drawn.
+prompt: cover-symbol
+
+# Colours, by the category in a book's book.json. A book takes one of its category's by its number. `sky` is what the grain look paints
+# above its subject; `ground` is the one background colour of the plain looks, so a shelf is not all cream.
+palettes:
+  "Habits & Mindset":
+    - {palette: "amber, warm orange, deep navy and cream", sky: "pale cream-to-amber dawn sky", ground: "warm amber"}
+    - {palette: "soft coral, peach, plum and cream", sky: "pale peach morning sky", ground: "pale peach"}
+    - {palette: "teal, mint, deep blue-green and cream", sky: "pale mint early-morning sky", ground: "pale mint"}
+  "Health & Longevity":
+    - {palette: "sage green, mint, cream and coral", sky: "pale mint morning sky", ground: "pale mint"}
+    - {palette: "olive green, sand, cream and terracotta", sky: "pale sand morning sky", ground: "pale sand"}
+    - {palette: "sky blue, fresh green, cream and soft yellow", sky: "pale sky-blue daytime sky", ground: "pale sky-blue"}
+  "Money & Investing":
+    - {palette: "deep green, gold, cream and terracotta", sky: "deep teal-green dusk sky", ground: "deep teal-green"}
+    - {palette: "navy, gold, cream and emerald", sky: "deep navy evening sky", ground: "deep navy"}
+    - {palette: "forest green, brass, sand and rust", sky: "pale sand afternoon sky", ground: "pale sand"}
+  "Business & Leadership":
+    - {palette: "navy, steel blue, cream and amber", sky: "deep navy dawn sky", ground: "deep navy"}
+    - {palette: "teal, sand, cream and brick red", sky: "pale sand morning sky", ground: "pale sand"}
+    - {palette: "slate blue, cream, warm gold and charcoal", sky: "deep slate-blue evening sky", ground: "deep slate-blue"}
+  "Philosophy & Wisdom":
+    - {palette: "deep indigo, warm gold, cream and sage green", sky: "deep indigo night sky", ground: "deep indigo"}
+    - {palette: "slate blue, marble white, bronze and olive", sky: "pale stone-grey morning sky", ground: "pale stone-grey"}
+    - {palette: "charcoal, ochre, ivory and dusty teal", sky: "deep charcoal-blue twilight sky", ground: "deep charcoal-blue"}
+  "Mind & Relationships":
+    - {palette: "violet, lavender, cream and coral", sky: "deep violet evening sky", ground: "deep violet"}
+    - {palette: "cobalt blue, sky blue, cream and tangerine", sky: "pale sky-blue daytime sky", ground: "pale sky-blue"}
+    - {palette: "plum, rose, cream and teal", sky: "soft rose dusk sky", ground: "soft rose"}
+  "Big Ideas & Science":
+    - {palette: "midnight blue, violet, cream and tangerine", sky: "deep midnight-blue night sky", ground: "deep midnight-blue"}
+    - {palette: "cobalt blue, teal, cream and amber", sky: "pale blue early-morning sky", ground: "pale blue"}
+    - {palette: "deep purple, brass, cream and teal", sky: "deep purple dusk sky", ground: "deep purple"}
+  "Classics & Mysteries":
+    - {palette: "burgundy, old gold, cream and midnight blue", sky: "deep midnight-blue night sky", ground: "deep midnight-blue"}
+    - {palette: "storm blue, silver grey, cream and ember orange", sky: "deep storm-blue evening sky", ground: "deep storm-blue"}
+    - {palette: "sea green, sand, cream and brick red", sky: "pale sand morning sky", ground: "pale sand"}
+  "True Stories":
+    - {palette: "rust, sand, cream and deep teal", sky: "pale sand morning sky", ground: "pale sand"}
+    - {palette: "burnt orange, dusty blue, cream and brown", sky: "dusty blue evening sky", ground: "dusty blue"}
+    - {palette: "deep sea blue, coral, cream and gold", sky: "deep sea-blue dusk sky", ground: "deep sea-blue"}
+  "Myths & Legends":
+    - {palette: "burgundy, old gold, cream and midnight blue", sky: "deep midnight-blue night sky", ground: "deep midnight-blue"}
+    - {palette: "sea green, bronze, cream and brick red", sky: "pale gold morning sky", ground: "pale gold"}
+    - {palette: "forest green, ember orange, cream and storm blue", sky: "deep storm-blue evening sky", ground: "deep storm-blue"}

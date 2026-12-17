@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme static inline { /* static: every colour is a variable on :root, so the Queue's stylesheet can use them too */
+  --color-bg: #0a0e14;
+  --color-strip: #070a0f;
+  --color-header: #0d121b;
+  --color-line: #1b2230;
+  --color-card: #111723;
+  --color-card-line: #222b3a;
+  --color-ctrl-line: #2a3446;
+  --color-track: #1c2533;
+  --color-ink: #e6eaf2;
+  --color-nav: #b4becd;
+  --color-muted: #9ba7b9;
+  --color-faint: #5e6b80;
+  --color-accent: #6ea8ff;
+  --color-amber: #f2a541;
+  --color-red: #ff6b6b;
+  --color-green: #5ed3a0;
+  --color-grey-bar: #4a5568;
+  --color-link: #8fbcff;
+  --color-chart: #f3f5f9;
+  --color-chart-ink: #18202e;
+  --color-chart-muted: #667186;
+  --color-chart-line: #d3d9e4;
+  --color-panel: #0c121c;
+  --color-panel-deep: #0c1119;
+  --color-lime: #d6f06a;
+  --color-select: #2563eb;
+  --color-slate: #9aa5b8;
+  --color-warn: #c9831a;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Wide windows: a 1080p screen, a 1440p ultrawide, a 57-inch panel. Tailwind's own lg/xl/2xl stay as they are. */
+  --breakpoint-3xl: 120rem; /* 1920 px */
+  --breakpoint-4xl: 160rem; /* 2560 px: two columns */
+  --breakpoint-5xl: 215rem; /* 3440 px: three columns */
+  --breakpoint-6xl: 300rem; /* 4800 px */
+}
+
+:root {
+  /* Side padding of the whole page: grows gently with the window. */
+  --font-inter: -apple-system, BlinkMacSystemFont, "Segoe UI";
+  --font-space-grotesk: "Avenir Next", -apple-system;
+  --font-jetbrains-mono: "SFMono-Regular", Consolas;
+  --page-pad: clamp(1rem, 0.5rem + 1.5vw, 5rem);
+  /* Height of the maps and the loop graph: about half the window, never under the old fixed size. */
+  --map-h: clamp(360px, 52vh, 1500px);
+  --graph-h: clamp(420px, 52vh, 1500px);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --map-h: clamp(440px, 52vh, 1500px);
+    --graph-h: clamp(480px, 52vh, 1500px);
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --map-h: clamp(480px, 52vh, 1500px);
+  }
+}
+
+/* From 3440 px the dense small labels go up one step. Nothing gets smaller anywhere. */
+@media (min-width: 215rem) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 300rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem; /* 15px at the default size */
+  line-height: 1.45;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  color: #c2daff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .card {
+    @apply flex flex-col rounded-xl border border-card-line bg-card [overflow-wrap:anywhere];
+  }
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted 5xl:text-[12px];
+  }
+  .figure {
+    @apply font-mono font-semibold;
+  }
+  .heading {
+    @apply font-display text-xl font-semibold;
+  }
+  .tag {
+    @apply font-mono text-[11px] lowercase tracking-[0.04em] text-muted 5xl:text-[12px];
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ctrl-line bg-bg px-2.5 py-0.5 text-[12px] text-ink;
+  }
+  .btn {
+    @apply flex min-h-11 items-center gap-2 rounded-lg border border-ctrl-line px-3 font-medium text-ink;
+  }
+
+  /* The deck: sections side by side. One column on ordinary windows, two from 4xl, three from 5xl. */
+  .deck {
+    @apply grid grid-cols-1 items-start gap-6 4xl:grid-cols-2 5xl:grid-cols-3;
+  }
+  .deck > * {
+    @apply min-w-0;
+  }
+  /* A section that takes the whole row at any width. */
+  .span-all {
+    @apply col-span-full;
+  }
+  /* A section that is the screen's main picture: both columns at 4xl, two of three at 5xl. */
+  .span-wide {
+    @apply 4xl:col-span-2;
+  }
+  /* Sections that sit in one stacked column beside a wide one at 5xl, and fall back into the flow below that. */
+  .deck-stack {
+    @apply contents 5xl:flex 5xl:min-w-0 5xl:flex-col 5xl:gap-6;
+  }
+  /* The same, but already stacked from 4xl. */
+  .deck-stack-4xl {
+    @apply contents 4xl:flex 4xl:min-w-0 4xl:flex-col 4xl:gap-6;
+  }
+  /* A list of cards: as many columns as fit, each at least --card-min wide. */
+  .cards {
+    display: grid;
+    align-items: start;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 22rem)), 1fr));
+  }
+  /* Running text keeps a readable line, even in a very wide column. */
+  .reading {
+    @apply max-w-[75ch];
+  }
+}
+
+/* Market screens: a view of the loop keeps still for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__edge.animated path {
+    animation: none !important;
+  }
+}
+
+.react-flow.market-graph {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: #3b5a86;
+  --xy-edge-stroke-selected: var(--color-accent);
+  --xy-edge-label-color: var(--color-muted);
+  --xy-edge-label-background-color: var(--color-panel);
+  --xy-handle-background-color: #1b2840;
+  --xy-handle-border-color: var(--color-accent);
+}
+
+.react-flow__node:focus-visible,
+.react-flow__node:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The shared workspace, mission board and prompt inspector use the same visual hierarchy. */
+.ops-page { display:grid; gap:1.25rem; min-width:0 }
+.ops-hero {padding:.4rem 0 1rem;border-bottom:1px solid var(--color-card-line)}
+.eyebrow { display:block;color:#a0b1bd;font:600 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.13em }
+.ops-hero h1 { font:620 clamp(1.8rem,2.8vw,2.5rem)/1.12 var(--font-display);letter-spacing:-.035em;margin:.45rem 0 .5rem }
+.ops-hero>p { color:#b7c5d4;max-width:70ch;font-size:1rem }
+.hero-link,.text-link { display:inline-block; width:fit-content;color:#94ceff;font-weight:550;font-size:.875rem;text-decoration:underline;text-underline-offset:.2em }
+.ops-hero .hero-link { margin-top:.7rem }
+.ops-metrics { margin-top:1.4rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #32404e }
+.ops-metrics>a,.ops-metrics>div {display:grid;align-content:start;gap:.32rem;padding:.85rem .9rem 0 0;text-decoration:none;color:#ecf4f9 }
+.ops-metrics span,.history-list small,.receipt small,.activity-list small {display:block;font-size:.78rem;color:#a5b5c7}
+.ops-metrics strong {font:600 clamp(1.3rem,2.4vw,2rem) var(--font-mono);letter-spacing:-.04em}
+.ops-metrics a:hover strong { color:#8ee2d0 }
+.library-grid {display:grid;grid-template-columns:minmax(230px, .72fr) minmax(0,2fr);gap:1rem;align-items:start}
+.inspect-pane,.quiet-box {background:#101824;border:1px solid #283748;border-radius:14px;padding:clamp(1rem,1.7vw,1.5rem);min-width:0}
+.inspect-pane {display:grid;gap:.8rem;align-content:start}
+.inspect-pane h2 {font:600 1.4rem/1.2 var(--font-display);letter-spacing:-.025em;overflow-wrap:anywhere}
+.inspect-pane h3 {font-weight:600}
+.inspect-head,.meta-line,.history-list a,.receipt>button {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+.meta-line {justify-content:flex-start;color:#b3c1ce;font-size:.8rem;overflow-wrap:anywhere}
+.inspect-label {display:grid;gap:.3rem;color:#afc0ce;font-size:.8rem}
+.inspect-label input,.inspect-label select {width:100%;color:#e2eaf0;background:#0b121b;padding:.6rem .75rem;border-radius:8px;border:1px solid #37485a}
+.inspect-note,.quiet-box {color:#aabaca;font-size:.9rem}
+.prompt-list {display:grid;max-height:55vh;overflow:auto;gap:.25rem}
+.prompt-list button {border:1px solid transparent;text-align:left;border-radius:8px;padding:.5rem .75rem}
+.prompt-list small {display:block;color:#99aaa9;font-size:.72rem;text-transform:capitalize}
+.prompt-list button[aria-current=true] {background:#122b32;border-color:#395e64}
+.prompt-body {margin:0;background:#0a1018;border:1px solid #22313f;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;overflow:auto;padding:1rem;color:#d9e3ec;font: .86rem/1.65 var(--font-mono)}
+.prompt-path {color:#a6b6c6;font-size:.79rem;overflow-wrap:anywhere}
+.signal {color:#a3e4d8;background:#162e32;padding:.18rem .55rem;border-radius:.4rem;font:.75rem var(--font-mono)}
+.receipt,.history-list a {border-top:1px solid #293848}
+.receipt>button,.history-list a {width:100%;text-align:left;padding:.65rem .12rem}
+.receipt-inner {display:grid;gap:.65rem;padding:.5rem 0}
+.activity-list {list-style:none;padding:0;max-height:27rem;overflow:auto}
+.activity-list li {padding:.5rem .75rem;border-left:2px solid #466677;background:#101923;margin:0 0 .35rem;overflow-wrap:anywhere}
+.btn:disabled {opacity:.5;cursor:not-allowed}
+@media(max-width:720px){.library-grid{grid-template-columns:1fr}.ops-metrics{grid-template-columns:1fr 1fr}.prompt-list{max-height:15rem}}
+.today-pair{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr))}
+.growth-row{display:grid;grid-template-columns:minmax(12rem,2fr) minmax(10rem,1fr) minmax(8rem,.6fr);align-items:start;gap:1rem;border-top:1px solid #29394b;padding-top:.85rem}
+.growth-row small,.growth-row span{display:block;color:#a8b8c9;font-size:.8rem;overflow-wrap:anywhere}
+@media(max-width:720px){.growth-row{grid-template-columns:1fr 1fr}.growth-row>div:first-child{grid-column:1/-1}}
+.view-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:.4rem 0 1.25rem;border-bottom:1px solid var(--color-card-line)}
+.view-head h1 {font:620 clamp(1.8rem,2.8vw,2.5rem)/1.12 var(--font-display);letter-spacing:-.035em}
+.view-head p {color:var(--color-muted);margin-top:.35rem}
+.view-head>a,.view-tools a {font-size:.87rem}
+.view-tabs {display:inline-flex;border:1px solid var(--color-ctrl-line);border-radius:9px;padding:3px;gap:2px}
+.view-tabs button {border-radius:6px;padding:.48rem .9rem;color:var(--color-muted)}
+.view-tabs button[aria-pressed=true]{color:var(--color-ink);background:var(--color-track)}
+.queue-toolbar,.view-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.queue-toolbar label,.view-tools label,.template-picker{display:flex;gap:.6rem;align-items:center;color:var(--color-muted);font-size:.85rem}
+.queue-toolbar button,.resource-drawer button>span {font-size:.82rem;color:var(--color-muted)}
+.view-tools select,.template-picker select{background:var(--color-panel);border:1px solid var(--color-ctrl-line);border-radius:7px;padding:.45rem;color:var(--color-ink)}
+.resource-drawer {min-width:0;padding:.8rem 1rem;border:1px solid var(--color-card-line);border-radius:10px;background:var(--color-panel)}
+.resource-drawer>button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.resource-drawer>summary,details>summary{cursor:pointer}
+.resource-drawer small{margin-left:.4rem;color:var(--color-muted)}
+.resource-drawer>ul,.resource-body{margin-top:1rem}.resource-body{display:grid;gap:1.6rem}
+
+.decision-work{display:grid;gap:.65rem;min-width:0;align-content:start;border-block:1px solid var(--line);padding-block:1rem}
+.decision-work h3,.decision-work p{margin:0}.decision-work button{justify-self:start}
+.decision-work select{max-width:100%}.decision-work details{min-width:0}.decision-work summary{cursor:pointer}
+.work-steps{margin:0;padding-inline-start:1.5rem;list-style:decimal}.work-steps li{padding:.1rem 0;overflow-wrap:anywhere}
+.evidence-form{display:grid;gap:.55rem;max-width:36rem}.evidence-form button{justify-self:start}
+
+/* R71: on a phone the work comes first: only "Your turn" on Today, and the status strip is one dot. */
+.phone-only { display: none; }
+@media (max-width: 640px) {
+  .phone-hide { display: none !important; }
+  .phone-only { display: inline-flex; }
+}

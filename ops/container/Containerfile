@@ -1,0 +1,38 @@
+# The Command Center sandbox image: the tools and libraries, not the code. The code is mounted read-only from the local repo when it runs
+# (compose.yaml), so an edit shows up on the next start without a rebuild; the database and queue live in the container's own volume.
+# Build context is the repo root; .dockerignore there lets in only pyproject.toml and the UI's package files (never data/ or .env).
+#   podman build -f ops/container/Containerfile -t localhost/cc-sandbox .     (or: ops/container/sandbox.sh build)
+
+FROM docker.io/library/node:24-slim AS node
+
+FROM docker.io/library/python:3.14-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/app NEXT_TELEMETRY_DISABLED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core curl ca-certificates tini \
+ && rm -rf /var/lib/apt/lists/*
+
+# Node for the UI, the same major version the Mac runs
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+# The engine's libraries, pinned in pyproject.toml (the package itself is the mounted code)
+COPY pyproject.toml /tmp/pyproject.toml
+RUN python - <<'EOF'
+import subprocess, sys, tomllib
+p = tomllib.load(open("/tmp/pyproject.toml", "rb"))["project"]
+subprocess.check_call([sys.executable, "-m", "pip", "install", "--no-cache-dir", *p["dependencies"], *p["optional-dependencies"]["dev"]])
+EOF
+
+# The UI's packages, built for Linux. The mounted ui/ folder is laid over /app/ui; a volume keeps these at /app/ui/node_modules.
+WORKDIR /app/ui
+COPY ui/package.json ui/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+# `cc` runs the mounted code
+RUN printf '#!/bin/sh\nexec python -c "import sys; from cc.cli import main; sys.exit(main())" "$@"\n' > /usr/local/bin/cc && chmod +x /usr/local/bin/cc \
+ && useradd --create-home --uid 1000 cc && mkdir -p /data /app/ui/.next && chown -R cc:cc /data /app/ui/node_modules /app/ui/.next
+USER cc
+WORKDIR /app
+ENTRYPOINT ["tini", "--"]
+CMD ["cc", "status"]

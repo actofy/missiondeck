@@ -1,0 +1,38 @@
+# Reel engine v2 (cc/market.py): what the sweep searches, the gate, the decode and write limits. Read by market.mcfg; not an app file.
+lanes:                        # the Market screen's lanes (cc/market_lanes.py). A YouTube lane's phrases are its searches (search.list costs 100 quota units a page;
+                              # the free day is 10,000); a full sweep searches every YouTube lane's phrases. A paid lane buys records from `paid` below.
+  - id: big-ideas
+    name: Big ideas
+    source: youtube
+    phrases: [stoicism, psychology facts]
+  - id: book-talk
+    name: Book talk
+    source: youtube
+    phrases: [book summary, books that changed my life, lessons from books, self improvement books, book recommendations]
+  - id: named-books
+    name: Named books
+    source: youtube
+    phrases: [atomic habits, thinking fast and slow, how to win friends and influence people, mindset carol dweck, benjamin franklin habits]
+  - {id: instagram, name: Instagram Reels, source: instagram}
+  - {id: tiktok, name: TikTok, source: tiktok}
+  - {id: live-ads, name: Live ads, source: ad_library}
+lane_run: {max_usd: 0.50}     # one lane's live run (decode and grouping) stops before its model spend would pass this
+suggest: {role: worker, max_usd: 0.15, max_tokens: 3000}   # one Suggest call (prompt key market-lane-suggest); not made when its worst case passes max_usd
+pages_per_phrase: 2           # 50 results a page
+language: en                  # asked of the search, and the gate drops titles mostly in another script
+region: US
+published_within_days: 90
+max_length_s: 180             # YouTube's "short" is under 4 minutes; this keeps real reels only
+min_views: 20000              # a kept video also needs this many views
+gate_x: 3.0                   # kept when views are at least this many times the account's usual views
+decode: {max_items: 250, max_usd: 5.0, role: parse}   # a run stops before its model spend would pass max_usd
+patterns: {role: worker, max_usd: 0.5}   # grouping templates into shared patterns: one call per 120, stops before max_usd
+write: {lines: 12, keep: 3, role: worker}
+formats: [talking head, text on footage, split screen, slideshow, screen recording, voice over stills, list, other]
+keep_days: 30                 # YouTube's developer policy: stored API data is refreshed or deleted after 30 days
+paid:                         # a priced card, not the free sweep. Nothing is bought until the owner says yes.
+  items: 40
+  instagram: {actor: apify/instagram-reel-scraper, usd_per_1000: 2.60}
+  tiktok: {actor: clockworks/tiktok-scraper, usd_per_1000: 1.70}
+  ad_library: {actor: curious_coder/facebook-ads-library-scraper, usd_per_1000: 0.75}
+judge: {model: "local:gemma4:31b", pass_at: 0.6, min_pairs: 100, win_x: 10, lose_x: 1.0}   # exam: a clear outlier (win_x or more) against an ordinary reel (lose_x or less); on only if both orders pick the real winner in pass_at of the pairs

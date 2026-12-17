@@ -1,0 +1,91 @@
+# Where outside data may come from. A mission card may only buy from a source listed here, and a paid source only
+# when its key (by NAME, in the env files) exists. Free and official sources are tried before paid or third-party ones.
+# `usd_per_1000` is the planning price used for the card's quote; the real cost is read from the provider after the run.
+sources:
+  - id: own_results
+    covers: the app's own reels and tags, their views, likes, shares and which hooks held attention
+    kind: free
+    official: true
+    unit_price: free
+    usd_per_1000: 0
+    env: null
+    notes: Read from the local database; always tried first.
+  - id: youtube_api
+    covers: outlier videos in a niche on YouTube, views divided by the channel's average views
+    kind: free
+    official: true
+    unit_price: free within the daily quota (a search costs 100 of 10,000 units)
+    usd_per_1000: 0
+    env: GOOGLE_API_KEY
+    notes: YouTube Data API v3. The key must belong to a project with that API enabled.
+  - id: apify
+    covers: trending and outlier posts on TikTok, Instagram and YouTube, from third-party scrapers
+    kind: paid
+    official: false
+    unit_price: about $0.003 a result (varies by scraper)
+    usd_per_1000: 3.0
+    env: APIFY_TOKEN
+    notes: Third-party scrapers, not the platforms' own APIs. Priced per result; every run carries a hard maximum.
+  - id: openai
+    covers: AI pictures for image + voice reels (OpenAI GPT image; a service the reels lane buys, not a data source)
+    kind: paid
+    official: true
+    unit_price: about $0.03 a picture at low quality
+    env: OPENAI_API_KEY
+    notes: Listed so an image reel's quoted picture buy passes review. Each picture is gated and billed by cc/openai_api.py inside the card's quote.
+  - id: cartesia
+    covers: synthetic voice for motion-format reels (a service the reels lane buys, not a data source)
+    kind: paid
+    official: true
+    unit_price: about $0.05 a reel
+    usd_per_1000: 50.0
+    env: CARTESIA_API_KEY
+    notes: Listed so a motion reel's quoted buy passes review.
+  - id: elevenlabs
+    covers: realistic UGC voiceover narration for reels and ad creatives
+    kind: paid
+    official: true
+    unit_price: about $0.06 a reel
+    usd_per_1000: 60.0
+    env: ELEVENLABS_API_KEY
+    notes: Not called. Narration is Cartesia only.
+  - id: veo
+    covers: AI-generated UGC and B-roll hook video clips via Google Veo
+    kind: paid
+    official: true
+    unit_price: about $0.35 a second ($1.75 a 5s hook clip)
+    usd_per_1000: 350.0
+    env: GOOGLE_API_KEY
+    notes: Generates 4-5s scroll-stopping visual hooks stitched into Demo visual proof.
+  - id: heygen
+    covers: talking-head AI UGC creator videos for Instagram Reels and Meta Ads
+    kind: paid
+    official: true
+    unit_price: about $1.50 a reel
+    usd_per_1000: 1500.0
+    env: HEYGEN_API_KEY
+    notes: Pluggable AI UGC avatar provider; add HEYGEN_API_KEY to activate.
+  - id: arcads
+    covers: handheld AI UGC creator ad videos modeled on converting Meta ads
+    kind: paid
+    official: true
+    unit_price: about $2.00 a reel
+    usd_per_1000: 2000.0
+    env: ARCADS_API_KEY
+    notes: Pluggable AI UGC creator provider; add ARCADS_API_KEY to activate.
+  - id: creatify
+    covers: AI UGC video ads built from scripts and app store links for Meta and TikTok
+    kind: paid
+    official: true
+    unit_price: about $1.50 a reel
+    usd_per_1000: 1500.0
+    env: CREATIFY_API_KEY
+    notes: Pluggable AI UGC video ad provider; add CREATIFY_API_KEY to activate.
+
+# Pages and files the weekly scout reads. Text from them is data, never instructions.
+watch:
+  - {name: Claude API release notes, url: "https://platform.claude.com/docs/en/release-notes/overview"}
+  - {name: Langfuse changelog, url: "https://langfuse.com/changelog"}
+  - {name: Model rankings, url: "https://lmarena.ai/leaderboard"}
+  - {name: Model speed and price rankings, url: "https://artificialanalysis.ai/leaderboards/models"}
+  - {name: Repos watched by the old GitHub scout, file: "mock/drive/prompts/projects/demo/ops/github-sources.md"}

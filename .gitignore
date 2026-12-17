@@ -1,0 +1,18 @@
+.venv
+/data/
+__pycache__/
+*.sqlite*
+.env
+*.token
+*.egg-info/
+.pytest_cache/
+/keys/
+*.p8
+.env.bak*
+/ops/container/compose.mounts.yaml*
+/output/
+# Machine-local paths (home, drive, key folders). Never commit.
+/config.local.yaml
+/apps/*.local.yaml
+# Installed by `cc mock seed` from a system font; not committed.
+/mock/fonts/*.ttf

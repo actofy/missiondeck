@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "missiondeck",
+      "port": 3550,
+      "url": "http://127.0.0.1:3550"
+    }
+  ]
+}

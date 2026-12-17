@@ -1,0 +1,3 @@
+{"items": [{"id": "proj_test", "name": "Demo App"}], "metrics": [
+ {"id": "active_trials", "value": 2}, {"id": "active_subscriptions", "value": 3}, {"id": "mrr", "value": 17.24},
+ {"id": "revenue", "value": 20.5}, {"id": "new_customers", "value": 221}, {"id": "active_users", "value": 240}, {"id": "churn", "value": null}]}

@@ -1,0 +1,79 @@
+/* CPP Studio and the mascot library, inside the Stores page. Colours come from .qx. */
+.qx .cpp{display:grid;gap:18px;min-width:0;max-width:100%;overflow-x:clip}
+.qx .cpp-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.qx .cpp-nav a{display:inline-flex;align-items:center;min-height:2.4rem;padding:0 .9rem;border:1px solid var(--ctrl);border-radius:999px;color:var(--muted);text-decoration:none;background:var(--card)}
+.qx .cpp-nav a[aria-current=page]{color:var(--ink);background:var(--track);border-color:var(--ctrl)}
+.qx .cpp-publish-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:2.4rem;padding:0 .9rem;border-radius:999px;margin-left:auto;font-weight:600;background:var(--accent);border:1px solid var(--accent);color:var(--on-accent)}
+.qx .cpp-publish-btn[aria-expanded=true]{filter:brightness(.9)}
+.qx .cpp-publish-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.qx .cpp-nav a:focus-visible,.qx .cpp button:focus-visible,.qx .cpp a:focus-visible,.qx .cpp-modal button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.qx .cpp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end}
+.qx .cpp-head h2{margin:0;font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.03em}
+.qx .cpp-head p{margin:.35rem 0 0;max-width:42rem;color:var(--muted)}
+.qx .cpp-kicker{margin:0;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.qx .cpp-count{margin:0;color:var(--muted)}
+.qx .cpp-count strong{color:var(--ink);font-size:1.4rem}
+.qx .cpp-notice{margin:0;padding:12px 14px;border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:12px;max-width:46rem}
+.qx .cpp-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.qx .cpp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qx .cpp-controls select,.qx .cpp-search,.qx .cpp-review select,.qx .cpp-review textarea{font:14px var(--f-body);color:var(--ink);background:var(--strip);border:1px solid var(--ctrl);border-radius:8px;padding:8px 10px;max-width:100%}
+.qx .cpp-search{flex:1 1 16rem}
+.qx .cpp-section{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.qx .cpp-section h3,.qx .cpp h3{margin:0}
+.qx .cpp-grid,.qx .cpp-mascots,.qx .cpp-features{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.qx .cpp-card,.qx .cpp-mascot,.qx .cpp-features article,.qx .cpp-targets,.qx .cpp-review form,.qx .cpp-review aside,.qx .cpp-guidance{border:1px solid var(--card-line);border-radius:16px;background:var(--panel);min-width:0}
+.qx .cpp-card-open,.qx .cpp button,.qx .cpp-mascot button{font:inherit;color:inherit}
+.qx .cpp-card-open{display:grid;gap:10px;width:100%;padding:12px;border:0;border-radius:16px;background:transparent;text-align:left;cursor:pointer}
+.qx .cpp-card-art{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;min-height:220px;padding:12px;border-radius:12px;background:var(--strip)}
+.qx .cpp-card-art img,.qx .cpp-open img,.qx .cpp-seq img,.qx .cpp-version img,.qx .cpp-books img,.qx .cpp-feature-art img{width:100%;height:240px;object-fit:contain;object-position:top center;background:var(--card)}
+.qx .cpp-card-art.ipad img{height:180px}
+.qx .cpp-card-art span{position:absolute;top:18px;left:18px;z-index:1;padding:3px 8px;border-radius:999px;background:var(--card);font:600 11px var(--f-mono)}
+.qx .cpp-card-art span.is-current,.qx .cpp-version em.is-current{color:var(--ink)}
+.qx .cpp-card-copy{display:grid;gap:4px}
+.qx .cpp-card-copy small,.qx .cpp-card-copy em,.qx .cpp small,.qx .cpp-footnote,.qx .cpp-targets p{color:var(--muted)}
+.qx .cpp-card-copy em{font-style:normal;font-size:12px}
+.qx .cpp-versions{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding-bottom:4px;scroll-behavior:smooth}
+.qx .cpp-version{flex:0 0 9.5rem;display:grid;gap:4px;padding:8px;border:1px solid var(--card-line);border-radius:12px;background:var(--card);text-align:left;cursor:pointer}
+.qx .cpp-version img{height:120px}
+.qx .cpp-version[aria-pressed=true]{border-color:var(--ink)}
+.qx .cpp-device{display:inline-flex;border:1px solid var(--ctrl);border-radius:9px;padding:3px;gap:2px}
+.qx .cpp-device button{border:0;border-radius:6px;background:transparent;padding:.4rem .7rem;color:var(--muted);cursor:pointer}
+.qx .cpp-device button[aria-pressed=true]{background:var(--track);color:var(--ink)}
+.qx .cpp-tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%;border-bottom:1px solid var(--line)}
+.qx .cpp-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:9px 12px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.qx .cpp-tabs button.is-on{color:var(--ink);border-bottom-color:var(--ink)}
+.qx .cpp-compare{display:grid;gap:18px}
+.qx .cpp-compare.is-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.qx .cpp-open,.qx .cpp-seq,.qx .cpp-books{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr))}
+.qx .cpp-open article,.qx .cpp-seq article,.qx .cpp-books article{display:grid;gap:6px;min-width:0}
+.qx .cpp-open button,.qx .cpp-seq button,.qx .cpp-books button,.qx .cpp-feature-art button,.qx .cpp-mascot>button{padding:0;border:0;background:transparent;cursor:pointer}
+.qx .cpp-badge{display:inline-flex;align-items:center;width:fit-content;padding:3px 8px;border-radius:999px;border:1px solid var(--card-line);font:600 11px var(--f-mono);color:var(--muted)}
+.qx .cpp-badge.design-approved{color:var(--ink)}
+.qx .cpp-feedback,.qx .cpp-note{padding:12px 14px;border-radius:12px;border:1px solid var(--card-line);background:var(--card)}
+.qx .cpp-feedback.is-liked{border-color:var(--line)}
+.qx .cpp-review{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.qx .cpp-review form,.qx .cpp-review aside,.qx .cpp-targets,.qx .cpp-guidance{padding:14px;display:grid;gap:8px}
+.qx .cpp-review textarea{min-height:9rem;width:100%;resize:vertical}
+.qx .cpp-history{display:grid;gap:10px}
+.qx .cpp-history article{padding:12px 0;border-top:1px solid var(--line)}
+.qx .cpp-mascot{display:grid;gap:12px;padding:12px}
+.qx .cpp-mascot>button{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;overflow:hidden}
+.qx .cpp-mascot img{max-width:78%;max-height:78%;width:auto;height:auto;object-fit:contain}
+.qx .cpp-mascot-actions{display:flex;flex-wrap:wrap;gap:8px}
+.qx .checkerboard,.qx .cpp-modal.is-transparent .cpp-modal-stage{background-color:#f7f4ee;background-image:linear-gradient(45deg,#e4e0d6 25%,transparent 25%),linear-gradient(-45deg,#e4e0d6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4e0d6 75%),linear-gradient(-45deg,transparent 75%,#e4e0d6 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+.qx .cpp-modal{width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:0;border-radius:16px;background:var(--bg);color:var(--ink)}
+.qx .cpp-modal::backdrop{background:rgba(12,16,24,.72)}
+.qx .cpp-modal-bar,.qx .cpp-modal-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px}
+.qx .cpp-modal-bar h2,.qx .cpp-modal-bar p{margin:0}
+.qx .cpp-modal-stage{display:grid;place-items:center;min-height:240px;max-height:70vh}
+.qx .cpp-modal-stage img{max-width:100%;max-height:70vh;width:auto;height:auto;object-fit:contain}
+.qx .cpp-empty,.qx .cpp-missing{padding:16px;border:1px dashed var(--ctrl);border-radius:12px;color:var(--muted)}
+.qx .cpp-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.qx .cpp a{color:inherit}
+@media (max-width:420px){
+  .qx .cpp-card-art img,.qx .cpp-open img,.qx .cpp-seq img{height:180px}
+  .qx .cpp-head h2{font-size:1.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .qx .cpp-versions{scroll-behavior:auto}
+}

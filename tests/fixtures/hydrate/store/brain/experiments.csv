@@ -1,0 +1,3 @@
+id,channel,status,what,start,decide_on,result,source
+EXP-01,aso,planned,Keyword set A,,,,register.csv
+EXP-15,aso,running,Play description test,2026-11-10,2026-12-01,Up 4 ranks,register.csv

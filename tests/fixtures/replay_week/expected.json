@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-08T12:00:00Z",
+  "weakest_from": "store_visits",
+  "weakest_to": "installs",
+  "reach": {"count": 10000, "trust": "reported_aggregate", "for_decision": true},
+  "store_visits": {"count": 400, "trust": "linked", "for_decision": true},
+  "installs": {"count": 8, "trust": "reported_aggregate", "for_decision": true},
+  "trial_starts": {"disputed": true, "for_decision": false, "trust": "unknown"},
+  "first_opens": {"count": null, "trust": "unknown", "for_decision": false}
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The interface (ui/, Next.js) on 127.0.0.1:3450, always on. It reads the engine at 127.0.0.1:3440 and the engine's token from
+     ../data/web.token, both found from the working directory. It runs in development mode on purpose while the screens are still being
+     built: a changed file shows at once and no build step can go stale. To run the built app instead, run `npm run build` in ui/ and
+     change "dev" to "start" below. Node is named by its full path because launchd does not read the shell's PATH: if Node 24 is
+     reinstalled elsewhere, change the two paths that name it. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.missiondeck.ui</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/.nvm/versions/node/v24.16.0/bin/node</string>
+    <string>__HOME__/Documents/command-center/ui/node_modules/next/dist/bin/next</string>
+    <string>dev</string>
+    <string>-H</string>
+    <string>127.0.0.1</string>
+    <string>-p</string>
+    <string>3450</string>
+  </array>
+  <key>WorkingDirectory</key><string>__HOME__/Documents/command-center/ui</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>__HOME__/.nvm/versions/node/v24.16.0/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>NEXT_TELEMETRY_DISABLED</key><string>1</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/Documents/command-center/data/logs/ui.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Documents/command-center/data/logs/ui.log</string>
+</dict>
+</plist>

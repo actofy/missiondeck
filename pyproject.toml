@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "missiondeck"
+version = "0.1.0"
+description = "Missiondeck: say yes once, code runs the rest."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic==2.17.0",
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
+    "pyyaml==6.0.4",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "temporalio==1.38.0",
+    "psycopg[binary]==3.3.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+cc = "cc.cli:main"
+
+[tool.setuptools]
+packages = ["cc", "cc.engine", "cc.pg"]
+
+[tool.setuptools.package-data]
+cc = ["schema.sql", "provider_rates.yaml", "pg/migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

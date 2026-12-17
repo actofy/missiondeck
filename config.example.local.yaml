@@ -1,0 +1,18 @@
+# Copy to config.local.yaml (gitignored) on a real machine.
+# That file is merged over config.yaml automatically.
+
+drive_root: "/Volumes/YourDrive"
+prompts_tools: "/Volumes/YourDrive/prompts/tools"
+langfuse_project_id: null
+
+cpp:
+  source_root: ~/path/to/ios-store-assets
+  catalog: ~/path/to/catalog.json
+  manager_data: ~/path/to/cpp-manager/data
+
+stores:
+  key_dirs: [~/path/to/keys-folder]
+
+backup:
+  dirs:
+    - "/Volumes/YourDrive/backup/command-center"
